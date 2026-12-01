@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Binyamin Zargarov | CS student</title>
+  <meta name="description" content="Binyamin Zargarov: Computer Science student at Afeka Tel Aviv College of Engineering. Projects and skills." />
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="icon" href="data:," />
+  <!-- Google Fonts (the page falls back to system fonts if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       1. PALETTE  -  "night notebook". Every colour on the page
+       lives in this one block; the rest of the CSS only uses
+       var(--...) for colour. This is the only theme (no toggle,
+       independent of the OS light/dark setting).
+       ========================================================= */
+    :root {
+      --paper: #15181f;
+      --card: #1c2029;
+      --text: #ebe8df;
+      --text-muted: #a9a89f;
+      --ink: #a7beff;
+      --ink-2: #86a2ee;
+      --ink-soft: rgba(167, 190, 255, .16);
+      --wash: rgba(110, 145, 255, .10);
+      --wash-2: rgba(80, 110, 220, .08);
+      --pencil: #ec8a74;
+      --rule: rgba(150, 180, 255, .065);
+      --margin: rgba(214, 110, 128, .38);
+      --tape: rgba(120, 156, 232, .20);
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 24px 44px -28px rgba(0, 0, 0, .8);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, .4);
+      --spine: rgba(0, 0, 0, .28);
+      --grain-opacity: .045;
+      --grain-blend: screen;
+      color-scheme: dark;
+    }
+
+    /* =========================================================
+       1b. TYPE + LAYOUT TOKENS (not colours)
+       ========================================================= */
+    :root {
+      --rule-h: 30px;            /* ruled line spacing = body line height */
+
+      --font-hand: "Caveat", "Bradley Hand", "Segoe Print", "Chalkboard SE", cursive;
+      --font-serif: "Newsreader", "Iowan Old Style", Charter, "Palatino Linotype", Georgia, serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --fs-sm: .9rem;
+      --fs-base: 1.125rem;
+      --fs-md: 1.25rem;
+      --fs-lg: clamp(1.3rem, 1.15rem + .6vw, 1.6rem);
+      --fs-xl: clamp(2rem, 1.6rem + 1.6vw, 2.9rem);
+
+      --sheet-max: 1200px;
+      --margin-w: 0px;           /* width of the left margin gutter (desktop only) */
+      --nav-h: 64px;
+    }
+    @media (min-width: 1024px) { :root { --margin-w: 132px; } }
+
+    /* =========================================================
+       2. BASE / PAPER
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
+    body {
+      margin: 0; position: relative; min-height: 100vh;
+      font-family: var(--font-serif); font-size: var(--fs-base); line-height: var(--rule-h);
+      color: var(--text);
+      background-color: var(--paper);
+      /* ruled notebook lines */
+      background-image: repeating-linear-gradient(to bottom, transparent 0 calc(var(--rule-h) - 1px), var(--rule) calc(var(--rule-h) - 1px) var(--rule-h));
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    /* Left margin rule (double red line), desktop only */
+    body::before {
+      content: ""; display: none; position: absolute; top: 0; bottom: 0; z-index: 55; pointer-events: none;
+      left: calc(50% - min(50%, var(--sheet-max) / 2) + var(--margin-w));
+      width: 4px; border-left: 1.5px solid var(--margin); border-right: 1px solid var(--margin); opacity: .9;
+    }
+    @media (min-width: 1024px) { body::before { display: block; } }
+    /* Very subtle paper grain (inline SVG noise, no external image) */
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none;
+      opacity: var(--grain-opacity); mix-blend-mode: var(--grain-blend);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .35 0 0 0 1.2 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; font-weight: 600; }
+    h2 { color: var(--ink); font-weight: 500; letter-spacing: -.01em; }
+    p { margin: 0 0 var(--rule-h); }
+    a { color: var(--ink); text-underline-offset: 3px; }
+    svg { display: block; }
+    ul, ol { padding: 0; margin: 0; list-style: none; }
+    .hand { font-family: var(--font-hand); font-weight: 500; }
+    .mono { font-family: var(--font-mono); }
+
+    :focus-visible { outline: 2px dashed var(--ink); outline-offset: 3px; border-radius: 4px; }
+
+    .sheet { position: relative; max-width: var(--sheet-max); margin: 0 auto; padding: 0 16px; }
+    @media (min-width: 640px) { .sheet { padding: 0 28px; } }
+    @media (min-width: 1024px) { .sheet { padding-left: calc(var(--margin-w) + 40px); padding-right: 40px; } }
+
+    .skip-link {
+      position: absolute; left: 12px; top: -60px; z-index: 100;
+      background: var(--ink); color: var(--paper); padding: 8px 14px; text-decoration: none; font-weight: 600;
+    }
+    .skip-link:focus { top: 12px; }
+    .visually-hidden {
+      position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; margin: -1px;
+    }
+
+    /* =========================================================
+       3. HAND-DRAWN BITS: squiggle underline, lasso, margin notes
+       ========================================================= */
+    /* Squiggle drawn by an SVG mask, coloured with currentColor */
+    .squiggle, .scribble::after, .section-head h2::after, .nav-links a.active::after {
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6 C 9 2, 17 9, 27 5 S 45 2, 55 6 S 75 8, 86 4 S 106 3, 119 5' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6 C 9 2, 17 9, 27 5 S 45 2, 55 6 S 75 8, 86 4 S 106 3, 119 5' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    }
+    .scribble { position: relative; display: inline-block; text-decoration: none; }
+    .scribble::after {
+      content: ""; position: absolute; left: -2px; right: -2px; bottom: -6px; height: 9px;
+      background: currentColor; opacity: .45; transition: opacity .2s ease;
+    }
+    .scribble:hover::after, .scribble:focus-visible::after { opacity: 1; }
+
+    /* Lasso: an SVG loop injected by JS, drawn on hover / focus */
+    .lasso { position: relative; display: inline-block; }
+    .lasso-svg {
+      position: absolute; left: -16px; top: -11px; width: calc(100% + 32px); height: calc(100% + 22px);
+      overflow: visible; pointer-events: none;
+    }
+    .lasso-svg path {
+      fill: none; stroke: var(--ink-2); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+      stroke-dasharray: 1 2; stroke-dashoffset: 1.001;
+      transition: stroke-dashoffset .5s cubic-bezier(.5, .1, .3, 1);
+    }
+    a.lasso:hover .lasso-svg path, a.lasso:focus-visible .lasso-svg path,
+    .lasso-trigger:hover .lasso .lasso-svg path, .lasso-trigger:focus-within .lasso .lasso-svg path { stroke-dashoffset: 0; }
+    a.lasso:focus-visible { outline: none; }
+    @media (forced-colors: active) { a.lasso:focus-visible { outline: 2px solid; } }
+
+    /* Handwritten annotations; on desktop they move into the left margin */
+    .annot {
+      font-family: var(--font-hand); font-weight: 500; font-size: 1.35rem; line-height: 1.1;
+      color: var(--ink-2); display: inline-block; transform: rotate(-1.5deg); margin: 0 0 .25rem;
+    }
+    @media (min-width: 1024px) {
+      .in-margin {
+        position: absolute; left: 16px; width: calc(var(--margin-w) - 30px);
+        text-align: right; transform: rotate(-3deg); margin: .35em 0 0;
+      }
+    }
+
+
+    /* =========================================================
+       4. NAVIGATION
+       ========================================================= */
+    .site-header {
+      position: sticky; top: 0; z-index: 50; height: var(--nav-h);
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    }
+    .site-header::after {   /* hand-drawn rule under the header, shown after scrolling */
+      content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 8px;
+      background: var(--ink); opacity: 0; transition: opacity .2s ease;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4 C 80 2, 160 6, 240 4 S 360 3, 400 5' fill='none' stroke='black' stroke-width='1.2'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4 C 80 2, 160 6, 240 4 S 360 3, 400 5' fill='none' stroke='black' stroke-width='1.2'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+    }
+    .site-header.scrolled::after { opacity: .35; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 100%; gap: 12px; }
+    .logo { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; color: var(--text); }
+    .logo-mark { position: relative; display: grid; place-items: center; width: 46px; height: 42px; color: var(--ink); }
+    .logo-mark svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .logo-mark span { font: 700 1.45rem/1 var(--font-hand); }
+    .logo-name { display: none; font-weight: 600; }
+    @media (min-width: 420px) { .logo-name { display: inline; } }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-links a {
+      position: relative; display: inline-block; color: var(--text); text-decoration: none;
+      font: 500 .95rem/1 var(--font-mono); padding: .55em .7em;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a.active { color: var(--ink); }
+    .nav-links a.active::after {
+      content: ""; position: absolute; left: .6em; right: .6em; bottom: .05em; height: 7px; background: var(--ink); opacity: .6;
+    }
+
+    .icon-btn {
+      display: inline-grid; place-items: center; width: 42px; height: 42px; cursor: pointer;
+      background: transparent; color: var(--ink); border: 0; padding: 0; position: relative;
+    }
+    .icon-btn svg { width: 26px; height: 26px; }
+
+    .menu-toggle { display: none; }
+    .menu-toggle .bars { display: grid; gap: 5px; }
+    .menu-toggle .bar { display: block; width: 22px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s ease, opacity .2s ease; }
+    .menu-toggle .bar:nth-child(2) { width: 17px; }
+    .menu-toggle[aria-expanded="true"] .bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] .bar:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] .bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    @media (max-width: 860px) {
+      .menu-toggle { display: inline-grid; }
+      .nav-links {
+        position: absolute; top: var(--nav-h); left: 0; right: 0;
+        flex-direction: column; align-items: flex-start; gap: 4px;
+        padding: 14px 24px 22px; background: var(--paper);
+        box-shadow: var(--shadow);
+        visibility: hidden; opacity: 0; transform: translateY(-6px);
+        transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+      }
+      .nav-links.open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+      .nav-links a { font-size: 1.05rem; padding: .7em .6em; }
+    }
+
+    /* =========================================================
+       5. SECTIONS
+       ========================================================= */
+    .section { padding: clamp(60px, 9vw, 120px) 0; }
+    .section-head { margin-bottom: clamp(28px, 4vw, 48px); max-width: 680px; }
+    .section-head h2 { font-size: var(--fs-xl); display: inline-block; position: relative; margin-bottom: .4em; }
+    .section-head h2::after {
+      content: ""; position: absolute; left: -2px; right: -8px; bottom: -.16em; height: 9px; background: var(--ink-2); opacity: .55;
+    }
+    .section-head p { color: var(--text-muted); font-size: var(--fs-md); margin: .3em 0 0; }
+
+    /* =========================================================
+       6. HERO
+       ========================================================= */
+    .hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(40px, 7vw, 96px) 0 clamp(56px, 8vw, 104px); }
+    .hero::before {   /* soft watercolour ink wash behind the hero */
+      content: ""; position: absolute; z-index: -1; pointer-events: none;
+      right: max(-10vw, calc(50% - 760px)); top: 2%; width: min(80vw, 720px); aspect-ratio: 1.25;
+      background:
+        radial-gradient(ellipse 46% 40% at 42% 46%, var(--wash), transparent 72%),
+        radial-gradient(ellipse 34% 30% at 68% 62%, var(--wash-2), transparent 70%),
+        radial-gradient(ellipse 22% 18% at 30% 70%, var(--wash-2), transparent 70%);
+      filter: blur(6px);
+    }
+    .hero-main { min-width: 0; max-width: 760px; }
+    .hello { font-size: 1.6rem; color: var(--ink-2); margin: 0; transform: rotate(-2deg); display: inline-block; }
+    .hero-title { margin: 0 0 .2rem; }
+    .hero-name { width: 100%; max-width: 680px; height: auto; overflow: visible; }
+    .hero-name text {
+      font-family: var(--font-hand); font-weight: 700; font-size: 112px;
+      fill: var(--ink); stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .name-underline { width: min(100%, 520px); height: 18px; margin: -2px 0 18px 6px; overflow: visible; }
+    .name-underline path { fill: none; stroke: var(--ink-2); stroke-width: 2.4; stroke-linecap: round; opacity: .8; }
+
+    /* Writing animation: only runs when JS adds .is-writing (never under reduced motion) */
+    .hero.is-pending .hero-name text, .hero.is-writing .hero-name text { stroke-dasharray: 900; stroke-dashoffset: 900; fill-opacity: 0; }
+    .hero.is-writing .hero-name text { animation: write-stroke 2.3s ease-in-out forwards, ink-fill .9s ease 1.6s forwards; }
+    .hero.is-pending .write-rect, .hero.is-writing .write-rect { transform: translateX(var(--from, -1000px)); }
+    .hero.is-writing .write-rect { animation: write-sweep 2.1s cubic-bezier(.45, .05, .35, 1) forwards; }
+    .hero.is-pending .draw path, .hero.is-writing .draw path { stroke-dasharray: 1 2; stroke-dashoffset: 1.001; }
+    .hero.is-writing .draw path { animation: draw-path var(--dur, .7s) ease-out var(--delay, 2s) forwards; }
+    @keyframes write-stroke { to { stroke-dashoffset: 0; } }
+    @keyframes ink-fill { to { fill-opacity: 1; } }
+    @keyframes ink-fill-op { to { opacity: 1; } }
+    @keyframes write-sweep { to { transform: translateX(0); } }
+    @keyframes draw-path { to { stroke-dashoffset: 0; } }
+
+    .hero-role {
+      font-family: var(--font-mono); font-size: clamp(.9rem, .85rem + .25vw, 1.02rem);
+      color: var(--text); margin-bottom: 1.1rem; min-height: 1.6em;
+    }
+    .caret { display: inline-block; width: .55em; height: 1.1em; vertical-align: -.2em; background: var(--ink); margin-left: 2px; animation: blink 1s steps(1) infinite; }
+    .caret.done { animation: blink 1s steps(1) 3 forwards; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero-pitch { font-size: var(--fs-lg); line-height: 1.5; max-width: 28em; margin-bottom: 1.9rem; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 12px 30px; font: 500 .95rem/1.4 var(--font-mono); }
+    .hero-links a { color: var(--ink); }
+    .hero-pitch em {   /* the one "marked" phrase: blue squiggle under it */
+      font-style: italic; position: relative; white-space: nowrap;
+    }
+    .hero-pitch em .squiggle { position: absolute; left: 0; right: 0; bottom: -.3em; height: 8px; background: var(--ink-2); opacity: .8; }
+
+    /* =========================================================
+       7. PROJECTS: featured spread + project pages, each with
+          a summary and an expandable "More info" deep-dive
+       ========================================================= */
+    .tape {
+      position: absolute; top: -12px; left: 50%; width: 96px; height: 24px; z-index: 2;
+      background: var(--tape); transform: translateX(-50%) rotate(-2deg);
+      clip-path: polygon(2% 0, 98% 3%, 100% 30%, 98% 55%, 100% 80%, 97% 100%, 3% 97%, 0 70%, 2% 45%, 0 20%);
+    }
+
+    .projects-list { display: grid; gap: clamp(56px, 7vw, 88px); }
+    .project {
+      position: relative; display: grid; background: var(--card); box-shadow: var(--shadow);
+    }
+    @media (min-width: 900px) {
+      .project { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+      .project:nth-child(odd):not(.featured) { transform: rotate(-.3deg); }
+      .project:nth-child(even):not(.featured) { transform: rotate(.25deg); }
+      .project.flip { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+      .project.flip .project-media { order: 2; }
+    }
+    .project-media { padding: clamp(24px, 3.5vw, 40px); display: flex; flex-direction: column; justify-content: center; gap: 20px; min-width: 0; }
+    .project-text { padding: clamp(26px, 4vw, 48px); min-width: 0; }
+
+    /* Featured: a full notebook spread with a spine and an ink wash */
+    .project.featured .project-media {
+      background:
+        radial-gradient(ellipse 70% 55% at 45% 45%, var(--wash), transparent 75%),
+        radial-gradient(ellipse 40% 30% at 75% 75%, var(--wash-2), transparent 70%);
+    }
+    @media (min-width: 900px) {
+      .project.featured { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+      .project.featured .project-media { order: 2; }
+      /* The notebook's spine sits on the media column's left edge, so it stops where "More info" begins */
+      .project.featured .project-media { position: relative; }
+      .project.featured .project-media::before {
+        content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40px; transform: translateX(-50%); pointer-events: none;
+        background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--spine) 50%, transparent) 44%, var(--spine) 50%, color-mix(in srgb, var(--spine) 50%, transparent) 56%, transparent);
+      }
+    }
+    .project .tape-l { left: 18%; transform: rotate(-4deg); }
+    .project .tape-r { left: auto; right: 10%; transform: rotate(3deg); }
+
+    .kicker { font: 500 .78rem/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 18px; }
+    .proj-title { font-size: clamp(1.6rem, 1.35rem + 1vw, 2.1rem); font-weight: 500; color: var(--ink); margin-bottom: .2em; }
+    .project.featured .proj-title { font-size: clamp(1.9rem, 1.45rem + 1.3vw, 2.5rem); }
+    .proj-sub { font: .82rem/1.4 var(--font-mono); color: var(--text-muted); margin: -4px 0 14px; }
+    .tagline { font-style: italic; font-size: var(--fs-md); color: var(--text-muted); margin-bottom: 14px; }
+    .summary { max-width: 34em; margin-bottom: 18px; }
+    .tech { font: .85rem/1.7 var(--font-mono); color: var(--text-muted); margin: 0 0 16px; }
+    .tech b { font-weight: 500; color: var(--text); }
+    .status-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 0; }
+    .stage { font: 500 .76rem/1 var(--font-mono); color: var(--ink); text-transform: uppercase; letter-spacing: .08em; }
+    .private { display: inline-flex; align-items: center; gap: .35em; font: 600 1.3rem/1 var(--font-hand); color: var(--text-muted); }
+    .private svg { width: 17px; height: 17px; }
+    .private svg path, .private svg rect { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+    .wip-stamp {   /* hand-drawn "WIP" badge next to a title */
+      display: inline-block; vertical-align: .35em; margin-left: .45em;
+      font: 700 1.05rem/1 var(--font-hand); letter-spacing: .06em; color: var(--ink-2);
+      border: 1.5px solid currentColor; padding: .2em .45em .12em;
+      border-radius: 10px 4px 9px 5px / 6px 9px 4px 10px; transform: rotate(-6deg);
+    }
+
+    /* handwritten margin note next to a project */
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; margin-bottom: 10px; }
+    .title-row .proj-title { margin: 0; }
+    .proj-note { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--ink-2); flex: 1 1 11em; min-width: 0; }
+    .proj-note span { font: 500 1.25rem/1.1 var(--font-hand); transform: rotate(-1.5deg); max-width: 17em; }
+    .proj-note svg { flex: none; width: 30px; height: 20px; overflow: visible; }
+    .proj-note svg path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* "how it works" as a compact flow: Write -> Lasso -> Crop ... */
+    .flow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 0; margin: 0 0 18px; }
+    .flow li { font: 500 .86rem/var(--rule-h) var(--font-mono); color: var(--ink); white-space: nowrap; }
+    .flow li:not(:last-child)::after {
+      content: "\2192"; display: inline-block; margin: 0 .55em; color: var(--ink-2);
+      font: 700 1.25rem/1 var(--font-hand); transform: translateY(1px);
+    }
+
+    /* expandable deep-dive */
+    /* "More info" is its own row spanning the whole card, so the media stays put at the top
+       and the extra text uses the full width instead of half the card */
+    .project > .deep {
+      grid-column: 1 / -1; order: 3;
+      margin: 0 clamp(26px, 4vw, 48px) clamp(22px, 3vw, 36px);
+      border-top: 1px solid var(--ink-soft);
+    }
+    .deep summary {
+      list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .45em;
+      padding: 14px 0 4px; font: 600 1.4rem/1 var(--font-hand); color: var(--ink);
+    }
+    .deep summary::-webkit-details-marker { display: none; }
+    .deep summary svg { width: 16px; height: 16px; transition: transform .25s ease; }
+    .deep summary svg path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .deep[open] summary svg { transform: rotate(90deg); }
+    .deep summary:hover .sum-text { text-decoration: underline wavy color-mix(in srgb, var(--ink-2) 60%, transparent); text-underline-offset: 5px; text-decoration-thickness: 1px; }
+    /* One full-width column; paragraph gaps are exactly one line, so the text keeps an even rhythm */
+    .deep-body { padding-top: 10px; }
+    .deep-body p { margin: 0 0 30px; }
+    .deep-body p:last-child { margin-bottom: 0; }
+    .deep-body p { margin-bottom: 18px; }
+    .deep-body p:last-child { margin-bottom: 0; }
+    .deep-body strong { font-weight: 600; color: var(--ink); }
+    .deep-body code, .tech code { font: .86em var(--font-mono); background: var(--wash-2); padding: .05em .3em; border-radius: 3px; overflow-wrap: anywhere; }
+
+    .media-note { font: italic .9rem/1.45 var(--font-serif); color: var(--text-muted); margin: -8px 0 0; }
+
+    /* Flipbook of stills (crossfade) */
+    .flipbook { aspect-ratio: 4 / 3; }
+    .fb-frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease; }
+    .flipbook.is-ready .fb-frame.is-on { opacity: 1; }
+    .fb-caption, .fb-count { display: none; }
+    .flipbook.is-ready .fb-caption {
+      display: block; position: absolute; left: 10px; bottom: 10px; z-index: 2; max-width: calc(100% - 110px);
+      font: 600 1.3rem/1.1 var(--font-hand); color: var(--ink); background: var(--card);
+      padding: 4px 10px 5px; box-shadow: var(--shadow-sm); transform: rotate(-1deg);
+    }
+    .flipbook.is-ready .fb-count {
+      display: block; position: absolute; right: 10px; top: 10px; z-index: 2;
+      font: 500 .72rem/1 var(--font-mono); color: var(--text-muted); background: var(--card); padding: 4px 6px; border-radius: 2px; opacity: .9;
+    }
+
+    /* Compact card for early prototypes */
+    /* Text-only project (no media slot): one column, with a readable line length */
+    .project.no-media { grid-template-columns: minmax(0, 1fr) !important; }
+    .project.no-media .project-text { max-width: 78ch; }
+    .project.small { max-width: 820px; }
+    .project.small .proj-title { font-size: clamp(1.35rem, 1.2rem + .6vw, 1.65rem); }
+    .project.small .project-media { padding: 22px; }
+    .project.small .project-text { padding: clamp(22px, 3vw, 32px); }
+    @media (min-width: 900px) { .project.small { grid-template-columns: 240px minmax(0, 1fr); } }
+
+    /* Media slot: video when the clip exists, otherwise a sketched placeholder */
+    .media {
+      position: relative; aspect-ratio: 16 / 10; overflow: hidden; width: 100%;
+      background: var(--card); border: 1px solid var(--ink-soft); border-radius: 2px;
+      box-shadow: var(--shadow-sm);
+    }
+    .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s ease; background: var(--card); }
+    .media.is-ready video { opacity: 1; }
+    .media.is-ready .media-placeholder { visibility: hidden; }
+    .media-placeholder {
+      position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 6px;
+      color: color-mix(in srgb, var(--ink) 55%, var(--text-muted)); text-align: center; padding: 12px;
+    }
+    .media-placeholder svg { width: min(56%, 200px); height: auto; overflow: visible; opacity: .8; }
+    .media-placeholder svg path, .media-placeholder svg rect, .media-placeholder svg circle { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .media-placeholder .play { stroke: var(--ink-2) !important; fill: var(--wash) !important; }
+    .media-placeholder span { font-family: var(--font-hand); font-size: 1.35rem; line-height: 1; }
+    .media-toggle {
+      position: absolute; right: 8px; bottom: 8px; z-index: 2; cursor: pointer;
+      font: 500 .76rem/1 var(--font-mono); padding: .5em .8em; color: var(--paper); background: var(--ink);
+      border: 0; border-radius: 3px; opacity: .9;
+    }
+    .media-toggle[hidden] { display: none; }
+
+    /* =========================================================
+       8. ABOUT
+       ========================================================= */
+    .about-grid { display: grid; gap: 40px; align-items: start; }
+    @media (min-width: 880px) { .about-grid { grid-template-columns: 1.4fr 1fr; gap: 64px; } }
+    .bio p { max-width: 34em; }
+    .bio p:first-child { font-size: var(--fs-md); }
+    .facts-card { position: relative; background: var(--card); box-shadow: var(--shadow); padding: 34px 30px 26px; transform: rotate(.6deg); }
+    .facts { display: grid; gap: 14px; margin: 0; }
+    .facts dt { font: 500 .75rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); }
+    .facts dd { margin: .25em 0 0; font-weight: 600; }
+    .traits { margin-top: 22px; padding-top: 16px; border-top: 1.5px dashed var(--ink-soft); }
+    .traits h3 { font: 700 1.5rem/1 var(--font-hand); color: var(--ink); margin-bottom: .5em; }
+    .traits li { padding-left: 1.4em; position: relative; margin-bottom: .3em; }
+    .traits li::before { content: "~"; position: absolute; left: .2em; font: 700 1.3rem/1.1 var(--font-hand); color: var(--ink-2); }
+
+    /* =========================================================
+       9. SKILLS (handwritten checklists)
+       ========================================================= */
+    /* Masonry-style columns: each group flows straight under the previous one, so a short list never leaves a gap */
+    .skills-grid { columns: 3 240px; column-gap: 48px; }
+    .skill-group { break-inside: avoid; margin-bottom: 28px; }
+    .skill-group h3 { font: 700 1.85rem/1 var(--font-hand); color: var(--ink); margin-bottom: .55em; }
+    .skill-group h3 span { color: var(--ink-2); margin-right: .3em; font-weight: 500; }
+    .checklist li { display: flex; align-items: center; gap: .7em; font: .98rem/var(--rule-h) var(--font-mono); }
+    .checklist svg { flex: none; width: 22px; height: 22px; overflow: visible; }
+    .checklist .box { fill: none; stroke: color-mix(in srgb, var(--text-muted) 70%, transparent); stroke-width: 1.2; }
+    .checklist .tick { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* =========================================================
+       10. TIMELINE (notes down the margin)
+       ========================================================= */
+    .timeline { display: grid; gap: 30px; max-width: 760px; }
+    .tl-item { padding-left: 20px; border-left: 1.5px solid var(--ink-soft); }
+    .tl-when { display: block; font: 700 1.5rem/1.1 var(--font-hand); color: var(--ink-2); margin-bottom: .15em; }
+    .tl-item h3 { font-size: var(--fs-md); margin-bottom: .15em; }
+    .tl-org { display: block; color: var(--ink); font-style: italic; margin-bottom: .35em; }
+    .tl-item p { color: var(--text-muted); margin: 0; }
+    @media (min-width: 1024px) {
+      .tl-item { padding-left: 0; border-left: 0; }
+      .tl-when { position: absolute; left: 10px; width: calc(var(--margin-w) - 22px); text-align: right; transform: rotate(-2deg); font-size: 1.45rem; margin-top: -.05em; }
+    }
+
+    /* =========================================================
+       12. FOOTER
+       ========================================================= */
+    .site-footer { padding: 28px 0 40px; color: var(--text-muted); font-size: var(--fs-sm); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
+    .footer-inner p { margin: 0; }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; font-family: var(--font-mono); }
+    .footer-links a { color: var(--text-muted); }
+
+    /* =========================================================
+       13. MOBILE: fewer rotations; REDUCED MOTION: final state
+       ========================================================= */
+    @media (max-width: 640px) {
+      .facts-card { transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+      .caret { display: none; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="site-header">
+    <nav class="sheet nav" aria-label="Primary">
+      <a class="logo" href="#top" aria-label="Back to top">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 46 42"><path d="M30 5 C 14 1, 2 10, 4 23 C 6 37, 28 41, 39 31 C 47 23, 43 7, 26 5 C 20 5, 16 7, 14 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span data-bind="initials">BZ</span>
+        </span>
+        <span class="logo-name" data-bind="name">Binyamin Zargarov</span>
+      </a>
+
+      <div class="nav-actions">
+        <ul class="nav-links" id="nav-links">
+          <li><a class="lasso" href="#projects">Projects</a></li>
+          <li><a class="lasso" href="#about">About</a></li>
+          <li><a class="lasso" href="#skills">Skills</a></li>
+          <li><a class="lasso" href="#journey">Journey</a></li>
+        </ul>
+
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span class="bars" aria-hidden="true"><span class="bar"></span><span class="bar"></span><span class="bar"></span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="sheet">
+        <div class="hero-main">
+          <p class="hello hand">hi, I'm</p>
+          <h1 class="hero-title" id="hero-title">
+            <span class="visually-hidden" data-bind="name">Binyamin Zargarov</span>
+            <!-- The name, "written" with an SVG stroke-dashoffset animation -->
+            <svg class="hero-name" id="hero-name" viewBox="0 0 900 150" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="write-feather" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" stop-color="#fff" />
+                  <stop offset=".88" stop-color="#fff" />
+                  <stop offset="1" stop-color="#000" />
+                </linearGradient>
+                <mask id="write-mask" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1600" height="600">
+                  <rect class="write-rect" id="write-rect" x="-60" y="-60" width="1500" height="300" fill="url(#write-feather)" />
+                </mask>
+              </defs>
+              <text id="hero-name-text" x="8" y="112" mask="url(#write-mask)">Binyamin Zargarov</text>
+            </svg>
+          </h1>
+          <svg class="name-underline draw" viewBox="0 0 520 18" preserveAspectRatio="none" aria-hidden="true" style="--delay: 1.9s; --dur: .6s">
+            <path pathLength="1" d="M4 11 C 70 5, 150 14, 240 9 S 410 4, 514 8" />
+          </svg>
+          <p class="hero-role">
+            <span class="visually-hidden" data-bind="role"></span>
+            <span aria-hidden="true" id="typed"></span><span class="caret" id="caret" aria-hidden="true"></span>
+          </p>
+          <p class="hero-pitch" id="hero-pitch"></p>
+          <ul class="hero-links" id="hero-links" aria-label="Get in touch"></ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="sheet">
+        <header class="section-head">
+          <p class="annot in-margin">the stuff I've built</p>
+          <h2 id="projects-title">Projects</h2>
+          <p>A short summary of each, with notes on how it works if you want to read further.</p>
+        </header>
+        <div class="projects-list" id="projects-list"></div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="sheet">
+        <header class="section-head">
+          <p class="annot in-margin">who's this?</p>
+          <h2 id="about-title">About me</h2>
+        </header>
+        <div class="about-grid">
+          <div class="bio" id="bio"></div>
+          <aside class="facts-card" aria-label="Quick facts">
+            <span class="tape" aria-hidden="true"></span>
+            <dl class="facts" id="facts"></dl>
+            <div class="traits">
+              <h3>good at</h3>
+              <ul id="traits"></ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="sheet">
+        <header class="section-head">
+          <p class="annot in-margin">checked off so far</p>
+          <h2 id="skills-title">Skills &amp; tools</h2>
+        </header>
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== JOURNEY ===================== -->
+    <section class="section" id="journey" aria-labelledby="journey-title">
+      <div class="sheet">
+        <header class="section-head">
+          <h2 id="journey-title">Journey</h2>
+        </header>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="sheet footer-inner">
+      <p>&copy; <span id="year"></span> <span data-bind="name">Binyamin Zargarov</span>. Plain HTML, CSS &amp; JS, no build step.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#top">Back to top</a>
+        <a id="footer-email" href="#">Email</a>
+        <a id="footer-github" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a id="footer-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================================
+       PROFILE  -  EDIT THIS BLOCK ONLY
+       ---------------------------------------------------------------------
+       Every piece of personal content on the page is rendered from this
+       object. Add/remove items in any array; the page adapts.
+
+       DEMO CLIPS: put short, silent screen recordings in
+         portfolio/assets/clips/<slug>.webm  (preferred, smaller)
+         portfolio/assets/clips/<slug>.mp4   (fallback for Safari)
+         portfolio/assets/clips/<slug>.jpg   (poster frame)
+       Until a clip exists, the card shows a sketched "demo clip coming
+       soon" placeholder automatically. No code change needed.
+       ===================================================================== */
+    const PROFILE = {
+      name: "Binyamin Zargarov",
+      initials: "BZ",
+      role: "Computer Science student · Afeka Tel Aviv College of Engineering",
+      location: "Rishon LeZion, Israel",
+      // Wrap ONE phrase in *asterisks* to underline it in red pencil.
+      pitch: "I build practical software *end-to-end*: from simple desktop apps to training and fine-tuning my own deep learning models.",
+      email: "beni33066@gmail.com",
+      github: "https://github.com/BeniZargarov",
+      linkedin: "https://www.linkedin.com/in/beni-zargarov-b26855365/",
+
+      // About: each string becomes a paragraph
+      bio: [
+        "I'm a Computer Science student at Afeka Tel Aviv College of Engineering, born in 2006, with strong end-to-end development skills. I'm passionate about building practical software, and I learn new technologies best by building real projects with them.",
+        "Much of what I know I taught myself, one project at a time. I adapt fast and pick up new tools quickly, whether that's a new framework, a build system or the setup and configuration of the machine it all runs on."
+      ],
+      facts: [
+        { label: "Based in",     value: "Rishon LeZion, Israel" },
+        { label: "Studying",     value: "B.Sc. Computer Science, Afeka" },
+        { label: "Languages",    value: "Hebrew (native), English (proficient)" }
+      ],
+      attributes: [
+        "Strong self-learning ability",
+        "Organized and detail-oriented",
+        "System administration & configuration"
+      ],
+
+      // Skills: group name -> list
+      skills: {
+        "Languages":          ["Python", "Java (OOP)", "C", "MIPS Assembly"],
+        "Tools & frameworks": ["JavaFX", "Maven", "PyQt5", "Qt Designer", "Spring Boot", "Git", "GitHub", "Docker", "Bash"],
+        "Core knowledge":     ["Data structures", "Algorithms", "File I/O", "Object-oriented design", "Computer networks", "Linux / Unix"]
+      },
+
+      // Projects, in display order. featured: true gets the big notebook spread;
+      // optional size: "small" renders a compact card (e.g. for early prototypes).
+      //   summary    - 1-2 sentences, always visible
+      //   howItWorks - a few very short steps, shown as a flow (Write -> Lasso -> ...)
+      //   deepDive   - paragraphs behind "More info". Inside them you may use
+      //                **bold lead-in** and `code`; everything else is escaped.
+      //   note       - optional handwritten margin note next to the clip
+      //   mediaNote  - optional small caption under the clip
+      //   repo: null + privateRepo: true shows "private repo" instead of a link
+      //   media      - EITHER video files { video, webm, poster }
+      //                OR a flipbook of stills { frames: [{ src, caption, ms }] }
+      projects: [
+        {
+          slug: "handwriting-helper",
+          title: "HandwritingHelper",
+          featured: true,
+          wip: true,
+          stage: "In development",
+          summary: "A JavaFX notebook for reading messy handwriting. You write freehand, lasso a word, and a handwriting-recognition model I fine-tuned reads it back to you.",
+          howItWorks: ["Write", "Lasso", "Crop", "Send", "Read"],
+          deepDive: [
+            "**The notebook.** It's a JavaFX canvas. Every pen stroke is stored as a list of points with a colour, so strokes can be redrawn, erased (any stroke with a point within 15 px of the eraser is removed) or selected.",
+            "**Lasso.** While you drag, a dashed path is drawn. On release it becomes a polygon, and a stroke counts as selected if more than half of its points fall inside it (a ray-casting point-in-polygon test). Selected strokes get a blue highlight.",
+            "**Crop.** The selected strokes are redrawn on a clean off-screen canvas sized to their bounding box plus padding, as black round-capped lines on white. That canvas is then snapshotted to a PNG.",
+            "**Send.** The PNG is POSTed to a small local FastAPI server (`/predict` on `127.0.0.1:8000`). When the app opens, my Java `ServerManager` starts the Python server as a child process. It polls `/health` every half second (for up to 90 s), reuses a server that is already running, and shuts the server down when the app closes: gracefully first, then forcibly.",
+            "**Read.** The model is Microsoft's TrOCR (a vision-transformer encoder plus a text-transformer decoder), fine-tuned in PyTorch with my own training loop. Stage 1 trained on the IAM handwritten-words dataset of scanned paper handwriting. The next round trains on BRUSH, a dataset of real pen strokes (x, y, pen-lift) from many writers.",
+            "**The key idea.** Instead of training on scans, I re-render the BRUSH strokes into images with exactly the same rules as the app's crop: same line width, padding and round caps, scaled to the app's line height, and drawn at 4× then downscaled for smooth edges. That way the training images look like what the app actually sends. The data is split by writer, with 20 writers held out, so testing measures how well the model reads handwriting it has never seen.",
+            "**Status.** The full pipeline (canvas → lasso → crop → server → model) is connected, and model training is ongoing. The planned next stage is using the context of the surrounding page."
+          ],
+          tech: ["Java", "JavaFX", "Maven", "Python", "FastAPI", "PyTorch", "TrOCR"],
+          repo: null,
+          privateRepo: true,
+          note: "my main project",
+          mediaNote: "Concept demo: the recognition result is simulated while the model is still training.",
+          media: { video: "assets/clips/handwriting-helper.mp4", webm: "assets/clips/handwriting-helper.webm", poster: "assets/clips/handwriting-helper.jpg" }
+        },
+        {
+          slug: "claude-config",
+          title: "claude-config",
+          subtitle: "My AI development workflow",
+          summary: "My personal setup for building software with Claude Code: custom agents that write and review code, and skills that turn their work into lessons, plans and write-ups. It's kept in Git and versioned like any other project.",
+          howItWorks: ["Plan with a skill", "Build with an agent", "Review with an agent", "Learn from the report", "Sync to Git"],
+          deepDive: [
+            "**Why.** I use AI agents to build faster, but I don't want them to do the learning for me. So I designed the whole setup around one rule: everything an agent does has to come back as something I can learn from.",
+            "**Agents.** Three custom sub-agents, each a Markdown file with its own role, tool permissions and rules. The `programmer` reads the project before writing anything, plans in small steps, and never claims something works without running it. The `code-reviewer` ranks what it finds as must-fix, should-fix or nice-to-have, fixes only the important problems, and leaves design decisions to me. The `gif-maker` turns screen recordings into small demo clips for READMEs and landing pages.",
+            "**The learning loop.** Both coding agents end every task with a fixed report: what they changed, why, which concepts they used, and how to verify it. The reviewer also lists the lessons its review teaches. My `code-teacher` skill reads that report and the actual diff, then teaches me the change: the big picture, a walkthrough of my real code, the new concepts with small examples, and a few questions to check I understood.",
+            "**Skills.** Reusable instructions that Claude loads when a task matches them. `idea-partner` brainstorms with me and then gives a deliberately unflattering verdict on an idea. `course-lecturer` and `exam-ta` teach from my own course materials and run practice exams. `readme-writer`, `project-showcase` and `linkedin-post` turn finished projects into READMEs, resume bullets and posts.",
+            "**Kept in Git.** My `/update-skills` command collects every skill and agent from my machine, checks each file's metadata, regenerates the README's table of agents and skills, and commits and pushes the repo. The setup is backed up and versioned just like code.",
+            "**In practice.** This website was built this way: I directed the design and the content, the `programmer` agent wrote the code, and `idea-partner` helped me choose the design direction."
+          ],
+          tech: ["Claude Code", "AI agents", "Skills", "Prompt design", "Markdown", "Git"],
+          repo: "https://github.com/BeniZargarov/claude-config",
+          note: "how I work with AI, and the setup this site was built with",
+          media: null   // text-only card: no image or clip slot
+        },
+        {
+          slug: "mmp",
+          title: "MMP",
+          subtitle: "Money Management Program",
+          summary: "My first ever program, built at 16 while I was teaching myself Python from scratch. It's a desktop app for keeping track of who owes what.",
+          howItWorks: ["Add a person", "Change an amount (+/−)", "Everything is saved", "Every change is logged"],
+          deepDive: [
+            "I built MMP at 16 with no course and no tutor. I learned Python by building it, looking up each thing as I needed it.",
+            "It's a PyQt5 desktop app: I designed the layout visually in Qt Designer and wired it up in Python.",
+            "**Data.** Everything lives in a plain text file, one “name - amount” per line, shown across three columns. A running total updates after every change.",
+            "**Validation.** Adding a person is checked: no duplicate names, letters only in the name, numbers only in the amount, and no empty fields. Errors flash in red in the title bar for a second, using a `QTimer`.",
+            "**Editing.** Pick + or − and an amount; the app recalculates the balance and rewrites the file.",
+            "**History.** Every add, edit and removal is also appended, with the date, to a separate actions log, so there is a full history of the debts.",
+            "It was meant to grow into a bigger “MegaProgram” that combined MMP with a calendar/to-do module in one window.",
+            "**Looking back.** It's also where I learned why abstractions exist. The main file is over 4,000 lines, largely because I wrote the edit logic out separately for every row before I really knew how to use functions and loops to avoid that. I'm keeping it as it was, as a record of where I started."
+          ],
+          tech: ["Python", "PyQt5", "Qt Designer", "File I/O"],
+          repo: "https://github.com/BeniZargarov/Money-Management-Program",
+          note: "my very first project, built at 16, and how I learned to code",
+          media: { video: "assets/clips/mmp.mp4", webm: "assets/clips/mmp.webm", poster: "assets/clips/mmp.jpg" }
+        },
+        {
+          slug: "zoo-manager",
+          title: "Zoo Manager",
+          summary: "My Java OOP course project at Afeka, and the place where object-oriented design clicked for me. It's a zoo-management system with a Spring Boot REST API behind a browser UI.",
+          howItWorks: ["Model the animals", "Enforce the rules", "Expose a REST API", "Use it from the browser"],
+          deepDive: [
+            "This was the project for my Java object-oriented programming course, and it's where I really learned OOP.",
+            "**The model.** The domain is a class hierarchy. An abstract `Animal` (age, happiness, abstract `feed()` and `makeNoise()`) is extended by an abstract `Predator` (`Lion`, `Tiger`), by `Penguin`, and by `Fish` (`AquariumFish`, `GoldFish`, `ClownFish`). Each animal works out its own food through polymorphism: a predator, for example, eats weight × age × a gender factor.",
+            "**Validation.** Invalid data is rejected with custom exceptions thrown from setters: `AgeException`, `WeightException`, `NameException` and `PenguinHeightException`.",
+            "**Rules live in the model.** The tallest penguin automatically becomes the group's leader, and that is re-checked every time a penguin is added (max height 220 cm).",
+            "**More features.** Feed all the animals, play every animal's sound, find the two most common fish colours, age every animal by a year, and a veterinary clinic that keeps treatment records.",
+            "**Storage and API.** The zoo is saved and loaded with Java serialization. Spring Boot exposes it as a REST API (for example `/api/zoo`, `/api/penguins?sortBy=height` and `/api/add-animal`), and a browser UI talks to that API."
+          ],
+          tech: ["Java", "OOP", "Spring Boot", "Maven", "REST"],
+          repo: "https://github.com/BeniZargarov/ZooManeger",   // the repo's own spelling
+          note: "course project: this is where I learned OOP",
+          media: {
+            // Recorded as still frames (no video yet): shown as a flipbook
+            frames: [
+              { src: "assets/clips/zoo-manager-frames/01.jpg", caption: "zoo overview" },
+              { src: "assets/clips/zoo-manager-frames/02.jpg", caption: "predators" },
+              { src: "assets/clips/zoo-manager-frames/03.jpg", caption: "penguins: the tallest leads", ms: 3000 },
+              { src: "assets/clips/zoo-manager-frames/04.jpg", caption: "add a penguin" },
+              { src: "assets/clips/zoo-manager-frames/05.jpg", caption: "name: Tux" },
+              { src: "assets/clips/zoo-manager-frames/06.jpg", caption: "age: 3" },
+              { src: "assets/clips/zoo-manager-frames/07.jpg", caption: "height: 218 cm" },
+              { src: "assets/clips/zoo-manager-frames/08.jpg", caption: "added" },
+              { src: "assets/clips/zoo-manager-frames/09.jpg", caption: "Tux takes over as leader", ms: 3000 }
+            ]
+          }
+        }
+      ],
+
+      // Journey: newest first
+      timeline: [
+        {
+          when: "now",
+          title: "B.Sc. Computer Science",
+          org: "Afeka Tel Aviv College of Engineering"
+        },
+        {
+          when: "before that",
+          title: "Self-taught programming",
+          org: "Personal projects",
+          description: "Taught myself to program through hands-on projects before starting the degree."
+        }
+      ]
+    };
+    /* ===================== END OF PROFILE ===================== */
+
+
+    /* =====================================================================
+       RENDERING  (no need to edit below this line)
+       ===================================================================== */
+    // Escape text before putting it into HTML strings (prevents broken markup/XSS)
+    const esc = (str) => String(str).replace(/[&<>"']/g, (c) => (
+      { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+    ));
+    const $ = (sel) => document.querySelector(sel);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isRealUrl = (url) => typeof url === "string" && url !== "" && url !== "#";
+    const extLink = (url) => /^https?:/.test(url) ? ' target="_blank" rel="noopener noreferrer"' : "";
+
+    // --- Hand-drawn SVG snippets ------------------------------------------
+    const LASSO_PATHS = [
+      "M40 9 C 92 -1, 176 1, 194 23 C 209 43, 152 58, 98 57 C 42 56, 3 47, 5 29 C 7 13, 52 4, 132 7 L 156 10",
+      "M164 7 C 116 -1, 22 2, 7 25 C -3 45, 58 58, 108 57 C 160 55, 199 45, 195 26 C 192 10, 146 2, 64 7",
+      "M58 6 C 120 -2, 196 6, 196 30 C 196 52, 130 59, 86 57 C 34 55, 2 44, 6 26 C 10 10, 64 2, 118 5 C 142 6, 160 12, 170 18"
+    ];
+    const lassoSvg = (i) =>
+      `<svg class="lasso-svg" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="${LASSO_PATHS[i % LASSO_PATHS.length]}"/></svg>`;
+
+    const CHECK_SVG = `<svg viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+        <path class="box" d="M3 4 C 8 3.2, 14 3.4, 19 3.8 C 19.4 9, 19.2 14, 19 19 C 13.6 19.4, 8.4 19.3, 3.4 19 C 3 14, 3 9, 3 4 Z"/>
+        <path class="tick" d="M6 11.5 C 7.4 13, 8.6 14.6, 9.8 16.6 C 12.4 10.8, 16 6, 21 1.6"/></svg>`;
+
+    const LOCK_SVG = `<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><rect x="3.5" y="8" width="11" height="8" rx="1.5"/><path d="M6 8 C 5.8 4, 7 2.4, 9 2.4 C 11 2.4, 12.2 4, 12 8"/></svg>`;
+
+    const PLACEHOLDER = `
+      <div class="media-placeholder" role="img" aria-label="Demo clip coming soon">
+        <svg viewBox="0 0 220 120" aria-hidden="true" focusable="false">
+          <path d="M8 10 C 70 7, 150 9, 212 8 C 213 44, 211 80, 212 112 C 150 114, 70 112, 9 113 C 7 80, 9 44, 8 10 Z"/>
+          <path d="M8 26 C 80 24, 150 27, 212 25"/>
+          <circle cx="20" cy="17.5" r="3"/><circle cx="31" cy="17.5" r="3"/><circle cx="42" cy="17.5" r="3"/>
+          <path class="play" d="M96 50 C 96 62, 97 78, 96 90 C 108 83, 120 77, 132 70 C 120 63, 108 57, 96 50 Z"/>
+          <path d="M60 100 C 80 98, 140 101, 162 99" stroke-dasharray="3 5"/>
+        </svg>
+        <span>demo clip coming soon</span>
+      </div>`;
+
+    // --- Simple text bindings ----------------------------------------------
+    function renderBindings() {
+      document.querySelectorAll("[data-bind]").forEach((el) => {
+        const value = PROFILE[el.dataset.bind];
+        if (value != null) el.textContent = value;
+      });
+      document.title = `${PROFILE.name} | CS student & developer`;
+      $("#hero-name-text").textContent = PROFILE.name;
+      $("#footer-email").href = `mailto:${PROFILE.email}`;
+      $("#footer-github").href = PROFILE.github;
+      $("#footer-linkedin").href = PROFILE.linkedin;
+      $("#year").textContent = new Date().getFullYear();
+      // Pitch: escape first, then turn *phrase* into a red-pencil underlined <em>
+      $("#hero-pitch").innerHTML = esc(PROFILE.pitch).replace(/\*(.+?)\*/,
+        '<em>$1<span class="squiggle" aria-hidden="true"></span></em>');
+    }
+
+    // --- Media slot: video, flipbook of stills, or the sketched placeholder --
+    function mediaHtml(p) {
+      const m = p.media || {};
+      if (Array.isArray(m.frames) && m.frames.length) {
+        const n = m.frames.length;
+        return `
+        <div class="media flipbook" role="group" aria-roledescription="slideshow" aria-label="Demo of ${esc(p.title)}, ${n} screens">
+          ${PLACEHOLDER}
+          ${m.frames.map((f, k) => `<img class="fb-frame${k === 0 ? " is-on" : ""}" data-src="${esc(f.src)}" data-caption="${esc(f.caption || "")}" data-ms="${Number(f.ms) || 1600}" alt="${esc(p.title)}: ${esc(f.caption || `screen ${k + 1}`)}" decoding="async"${k ? ' aria-hidden="true"' : ""}>`).join("")}
+          <span class="fb-caption" aria-hidden="true">${esc(m.frames[0].caption || "")}</span>
+          <span class="fb-count" aria-hidden="true">1 / ${n}</span>
+          <button class="media-toggle" type="button" hidden>pause</button>
+        </div>`;
+      }
+      return `
+        <div class="media" data-poster="${esc(m.poster || "")}">
+          ${PLACEHOLDER}
+          <video muted loop playsinline autoplay preload="none" aria-label="Demo clip of ${esc(p.title)}">
+            ${m.webm ? `<source data-src="${esc(m.webm)}" type="video/webm">` : ""}
+            ${m.video ? `<source data-src="${esc(m.video)}" type="video/mp4">` : ""}
+          </video>
+          <button class="media-toggle" type="button" hidden>pause</button>
+        </div>`;
+    }
+
+    // Escape, then allow **bold** and `code` (used in deepDive paragraphs)
+    const rich = (t) => esc(t)
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/`(.+?)`/g, "<code>$1</code>");
+
+    const techLine = (p) => `<p class="tech"><b>built with</b> ${p.tech.map(esc).join(" · ")}</p>`;
+    const repoLine = (p) => isRealUrl(p.repo)
+      ? `<a class="scribble mono" href="${esc(p.repo)}"${extLink(p.repo)}>code on GitHub<span class="visually-hidden"> for ${esc(p.title)}</span> &#8599;</a>`
+      : (p.privateRepo ? `<span class="private">${LOCK_SVG}private repo</span>` : "");
+
+    // --- Ways to reach him: hero links (the footer has them too) ----------------
+    function renderLinks() {
+      const links = [
+        { label: PROFILE.email, url: `mailto:${PROFILE.email}`, kind: "Email" },
+        { label: "GitHub", url: PROFILE.github },
+        { label: "LinkedIn", url: PROFILE.linkedin }
+      ].filter((l) => isRealUrl(l.url));
+      $("#hero-links").innerHTML = links.map((l) =>
+        `<li><a class="scribble" href="${esc(l.url)}"${extLink(l.url)}>${l.kind ? `<span class="visually-hidden">${esc(l.kind)}: </span>` : ""}${esc(l.label)}</a></li>`).join("");
+    }
+
+    // --- Projects -------------------------------------------------------------
+    const ARROW_SVG = `<svg viewBox="0 0 30 20" aria-hidden="true" focusable="false"><path d="M28 13 C 21 7, 12 6, 4 10"/><path d="M10 4 L 3 10 L 10 15"/></svg>`;
+    const CHEVRON_SVG = `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3 C 7.5 5, 9 6.6, 11 8.1 C 9.2 9.6, 7.6 11.2, 5.6 13"/></svg>`;
+
+    const flowHtml = (steps) => steps && steps.length
+      ? `<ol class="flow" aria-label="How it works">${steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : "";
+
+    function projectHtml(p, i) {
+      const id = `p-${esc(p.slug)}`;
+      const small = p.size === "small";
+      const noMedia = p.media === null;   // explicitly text-only: no image/clip slot at all
+      const classes = ["project", "lasso-trigger",
+        p.featured ? "featured" : "", small ? "small" : "", noMedia ? "no-media" : "",
+        !p.featured && !small && !noMedia && i % 2 === 0 ? "flip" : ""].join(" ");
+      return `
+        <article class="${classes}" aria-labelledby="${id}">
+          ${p.featured
+            ? `<span class="tape tape-l" aria-hidden="true"></span><span class="tape tape-r" aria-hidden="true"></span>`
+            : `<span class="tape" aria-hidden="true"></span>`}
+          ${noMedia ? "" : `<div class="project-media">
+            ${mediaHtml(p)}
+            ${p.mediaNote ? `<p class="media-note">${esc(p.mediaNote)}</p>` : ""}
+          </div>`}
+          <div class="project-text">
+            ${p.featured ? `<p class="kicker">Featured project</p>` : ""}
+            <div class="title-row">
+              <h3 class="proj-title" id="${id}"><span class="lasso">${esc(p.title)}</span>${p.wip ? ` <span class="wip-stamp"><span aria-hidden="true">WIP</span><span class="visually-hidden">(work in progress)</span></span>` : ""}</h3>
+              ${p.note ? `<p class="proj-note">${ARROW_SVG}<span>${esc(p.note)}</span></p>` : ""}
+            </div>
+            ${p.subtitle ? `<p class="proj-sub">${esc(p.subtitle)}</p>` : ""}
+            <p class="summary">${esc(p.summary)}</p>
+            ${flowHtml(p.howItWorks)}
+            ${techLine(p)}
+            <p class="status-line">${p.stage ? `<span class="stage">${esc(p.stage)}</span>` : ""}${repoLine(p)}</p>
+          </div>
+          ${p.deepDive && p.deepDive.length ? `
+          <details class="deep">
+            <summary>${CHEVRON_SVG}<span class="sum-text">More info</span><span class="visually-hidden"> on ${esc(p.title)}</span></summary>
+            <div class="deep-body">${p.deepDive.map((d) => `<p>${rich(d)}</p>`).join("")}</div>
+          </details>` : ""}
+        </article>`;
+    }
+
+    function renderProjects() {
+      // Featured project(s) first, then the rest in PROFILE order
+      const ordered = [...PROFILE.projects.filter((p) => p.featured), ...PROFILE.projects.filter((p) => !p.featured)];
+      $("#projects-list").innerHTML = ordered.map((p, i) => projectHtml(p, i)).join("");
+    }
+
+    // --- About ------------------------------------------------------------------
+    function renderAbout() {
+      $("#bio").innerHTML = PROFILE.bio.map((p) => `<p>${esc(p)}</p>`).join("");
+      $("#facts").innerHTML = PROFILE.facts.map((f) =>
+        `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join("");
+      $("#traits").innerHTML = PROFILE.attributes.map((a) => `<li>${esc(a)}</li>`).join("");
+    }
+
+    // --- Skills -----------------------------------------------------------------
+    function renderSkills() {
+      $("#skills-grid").innerHTML = Object.entries(PROFILE.skills).map(([group, items], i) => `
+        <div class="skill-group">
+          <h3><span aria-hidden="true">${i + 1}.</span>${esc(group)}</h3>
+          <ul class="checklist">${items.map((s) => `<li>${CHECK_SVG}${esc(s)}</li>`).join("")}</ul>
+        </div>`).join("");
+    }
+
+    // --- Timeline ---------------------------------------------------------------
+    function renderTimeline() {
+      $("#timeline").innerHTML = PROFILE.timeline.map((t) => `
+        <li class="tl-item">
+          <span class="tl-when">${esc(t.when)}</span>
+          <h3>${esc(t.title)}</h3>
+          <span class="tl-org">${esc(t.org)}</span>
+          ${t.description ? `<p>${esc(t.description)}</p>` : ""}
+        </li>`).join("");
+    }
+
+    // --- Lassos: inject a hand-drawn loop into every .lasso element ----------
+    function initLassos() {
+      document.querySelectorAll(".lasso").forEach((el, i) => el.insertAdjacentHTML("beforeend", lassoSvg(i)));
+    }
+
+    // --- Hero: fit the name, then "write" it ------------------------------------
+    function initHero() {
+      const hero = $("#hero");
+      const svg = $("#hero-name");
+      const text = $("#hero-name-text");
+      const rect = $("#write-rect");
+      const typed = $("#typed");
+      const caret = $("#caret");
+
+      // Size the viewBox to the real text width once the handwriting font is in
+      const fit = () => {
+        try {
+          const b = text.getBBox();
+          if (!b.width) return;
+          svg.setAttribute("viewBox", `${b.x - 6} ${b.y - 4} ${b.width + 14} ${b.height + 8}`);
+          const w = (b.width + 20) * 1.15;
+          rect.setAttribute("x", b.x - 10);
+          rect.setAttribute("y", b.y - 40);
+          rect.setAttribute("width", w);
+          rect.setAttribute("height", b.height + 80);
+          rect.style.setProperty("--from", `${-w}px`);
+        } catch (e) { /* getBBox can fail if hidden: keep defaults */ }
+      };
+
+      const type = (delay) => {
+        const full = PROFILE.role;
+        if (reduceMotion) { typed.textContent = full; return; }
+        let i = 0;
+        const tick = () => {
+          typed.textContent = full.slice(0, ++i);
+          if (i < full.length) setTimeout(tick, 26 + Math.random() * 34);
+          else caret.classList.add("done");
+        };
+        setTimeout(tick, delay);
+      };
+
+      if (reduceMotion) { type(0); fit(); return; }   // final state, no animation
+
+      hero.classList.add("is-pending");
+      let started = false;
+      const start = () => {
+        if (started) return;
+        started = true;
+        fit();
+        hero.classList.remove("is-pending");
+        hero.classList.add("is-writing");
+        type(1700);
+      };
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
+      setTimeout(start, 1500);   // don't wait forever on a slow font
+    }
+
+    // --- Demo clips: lazy-load, autoplay muted, placeholder if missing ------
+    function initMedia() {
+      const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+        entries.forEach((e) => e.target._mediaVisible && e.target._mediaVisible(e.isIntersecting));
+      }, { rootMargin: "200px 0px" }) : null;
+
+      document.querySelectorAll(".flipbook").forEach((fb) => initFlipbook(fb, io));
+
+      document.querySelectorAll(".media:not(.flipbook)").forEach((slot) => {
+        const video = slot.querySelector("video");
+        const sources = [...video.querySelectorAll("source")];
+        const btn = slot.querySelector(".media-toggle");
+        let loaded = false, failed = false, userPaused = false;
+        video.muted = true;   // set the property too (the attribute alone isn't always honoured)
+        if (reduceMotion) { video.autoplay = false; video.removeAttribute("autoplay"); }
+
+        const updateBtn = () => {
+          btn.textContent = video.paused ? "play clip" : "pause";
+          btn.setAttribute("aria-label", `${video.paused ? "Play" : "Pause"} ${video.getAttribute("aria-label")}`);
+        };
+        const fail = () => {
+          failed = true;
+          slot.classList.remove("is-ready");
+          btn.hidden = true;
+          video.removeAttribute("poster");
+        };
+        const ready = () => {
+          if (failed) return;
+          slot.classList.add("is-ready");
+          btn.hidden = false;
+          updateBtn();
+        };
+
+        if (!sources.length) return;   // no clip configured: placeholder stays
+        sources[sources.length - 1].addEventListener("error", fail);   // all sources failed
+        video.addEventListener("error", fail);
+        video.addEventListener(reduceMotion ? "loadedmetadata" : "loadeddata", ready);
+        video.addEventListener("play", updateBtn);
+        video.addEventListener("pause", updateBtn);
+        btn.addEventListener("click", () => {
+          if (video.paused) { userPaused = false; video.play().catch(() => {}); }
+          else { userPaused = true; video.pause(); }
+        });
+
+        const load = () => {
+          if (loaded) return;
+          loaded = true;
+          sources.forEach((s) => { s.src = s.dataset.src; });
+          if (slot.dataset.poster) video.poster = slot.dataset.poster;
+          if (reduceMotion) video.preload = "metadata";
+          video.load();   // autoplay (if allowed) kicks in once data arrives
+        };
+
+        slot._mediaVisible = (visible) => {
+          if (visible) {
+            load();
+            if (!reduceMotion && !userPaused && !failed && video.paused && slot.classList.contains("is-ready")) video.play().catch(() => {});
+          } else if (!video.paused) {
+            video.pause();
+          }
+        };
+        if (io) io.observe(slot); else load();
+      });
+    }
+
+    // Flipbook: crossfades through still frames (used when there's no video yet)
+    function initFlipbook(fb, io) {
+      const imgs = [...fb.querySelectorAll(".fb-frame")];
+      const caption = fb.querySelector(".fb-caption");
+      const count = fb.querySelector(".fb-count");
+      const btn = fb.querySelector(".media-toggle");
+      const label = fb.getAttribute("aria-label");
+      let current = 0, timer = null, visible = false, loaded = false;
+      let paused = reduceMotion;   // reduced motion: first frame only, until the viewer presses play
+
+      const show = (n) => {
+        imgs[current].classList.remove("is-on");
+        imgs[current].setAttribute("aria-hidden", "true");
+        current = n;
+        imgs[current].classList.add("is-on");
+        imgs[current].removeAttribute("aria-hidden");
+        caption.textContent = imgs[current].dataset.caption;
+        count.textContent = `${current + 1} / ${imgs.length}`;
+      };
+      const schedule = () => {
+        clearTimeout(timer);
+        if (paused || !visible) return;
+        timer = setTimeout(() => { show((current + 1) % imgs.length); schedule(); }, Number(imgs[current].dataset.ms) || 1600);
+      };
+      const updateBtn = () => {
+        btn.textContent = paused ? "play" : "pause";
+        btn.setAttribute("aria-label", `${paused ? "Play" : "Pause"} slideshow: ${label}`);
+      };
+      btn.addEventListener("click", () => { paused = !paused; updateBtn(); schedule(); });
+
+      const load = () => {
+        if (loaded) return;
+        loaded = true;
+        // Show the flipbook once the first frame loads; if it's missing, the placeholder stays
+        imgs[0].addEventListener("load", () => { fb.classList.add("is-ready"); btn.hidden = false; updateBtn(); }, { once: true });
+        imgs.forEach((img) => { img.src = img.dataset.src; });
+      };
+      fb._mediaVisible = (isVisible) => {
+        visible = isVisible;
+        if (isVisible) load();
+        schedule();
+      };
+      if (io) io.observe(fb); else { load(); fb._mediaVisible(true); }
+    }
+
+    // --- Mobile menu, header rule, active link ----------------------------------
+    function initNav() {
+      const toggle = $("#menu-toggle");
+      const links = $("#nav-links");
+      const setOpen = (open) => {
+        links.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      };
+      toggle.addEventListener("click", () => setOpen(!links.classList.contains("open")));
+      links.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && links.classList.contains("open")) { setOpen(false); toggle.focus(); }
+      });
+      document.addEventListener("click", (e) => {
+        if (links.classList.contains("open") && !e.target.closest(".nav")) setOpen(false);
+      });
+
+      const header = $(".site-header");
+      const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // Underline the nav link of the section currently in view
+      const navAnchors = [...links.querySelectorAll('a[href^="#"]')];
+      if ("IntersectionObserver" in window) {
+        const spy = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            navAnchors.forEach((a) => {
+              const active = a.getAttribute("href") === `#${entry.target.id}`;
+              a.classList.toggle("active", active);
+              if (active) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+            });
+          });
+        }, { rootMargin: "-45% 0px -50% 0px" });
+        navAnchors.forEach((a) => { const s = $(a.getAttribute("href")); if (s) spy.observe(s); });
+      }
+    }
+
+    // --- "Back to top" (logo + footer link): always scroll to the very top of the page
+    function initBackToTop() {
+      document.querySelectorAll('a[href="#top"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+          history.replaceState(null, "", location.pathname + location.search);
+        });
+      });
+    }
+
+    // --- Boot -------------------------------------------------------------------
+    renderBindings();
+    renderProjects();
+    renderAbout();
+    renderSkills();
+    renderTimeline();
+    renderLinks();
+    initLassos();
+    initHero();
+    initMedia();
+    initNav();
+    initBackToTop();
+  </script>
+</body>
+</html>
