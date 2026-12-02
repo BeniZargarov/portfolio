@@ -727,7 +727,7 @@
           privateRepo: true,
           note: "my main project",
           mediaNote: "Concept demo: the recognition result is simulated while the model is still training.",
-          media: { video: "assets/clips/handwriting-helper.mp4", webm: "assets/clips/handwriting-helper.webm", poster: "assets/clips/handwriting-helper.jpg" }
+          media: { video: "assets/clips/handwriting-helper.mp4", poster: "assets/clips/handwriting-helper.jpg" }
         },
         {
           slug: "claude-config",
@@ -767,7 +767,7 @@
           tech: ["Python", "PyQt5", "Qt Designer", "File I/O"],
           repo: "https://github.com/BeniZargarov/Money-Management-Program",
           note: "my very first project, built at 16, and how I learned to code",
-          media: { video: "assets/clips/mmp.mp4", webm: "assets/clips/mmp.webm", poster: "assets/clips/mmp.jpg" }
+          media: { video: "assets/clips/mmp.mp4", poster: "assets/clips/mmp.jpg" }
         },
         {
           slug: "zoo-manager",
@@ -1077,6 +1077,9 @@
           btn.setAttribute("aria-label", `${video.paused ? "Play" : "Pause"} ${video.getAttribute("aria-label")}`);
         };
         const fail = () => {
+          // Before load() the <source> has no src yet, and the browser reports that as an error:
+          // ignore it, or a perfectly good clip would be marked as missing forever
+          if (!loaded) return;
           failed = true;
           slot.classList.remove("is-ready");
           btn.hidden = true;
@@ -1084,6 +1087,8 @@
         };
         const ready = () => {
           if (failed) return;
+          // Match the box to the clip's own shape, so nothing is cropped off
+          if (video.videoWidth && video.videoHeight) slot.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
           slot.classList.add("is-ready");
           btn.hidden = false;
           updateBtn();
